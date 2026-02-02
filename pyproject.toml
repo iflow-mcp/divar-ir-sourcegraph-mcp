@@ -1,9 +1,9 @@
 [project]
-name = "sourcegraph-mcp"
+name = "iflow-mcp_divar-ir_sourcegraph-mcp"
 version = "0.1.0"
 description = "Model Context Protocol (MCP) server for Sourcegraph code search"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [
     { name = "Erfan Mirshams", email = "erfan.mirshams@gmail.com" }
@@ -13,6 +13,8 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
 
@@ -41,12 +43,16 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["sourcegraph_mcp"]
-package-dir = {"sourcegraph_mcp" = "src"}
+packages = ["sourcegraph_mcp", "sourcegraph_mcp.backends", "sourcegraph_mcp.core"]
+package-dir = {"sourcegraph_mcp" = "src", "sourcegraph_mcp.backends" = "src/backends", "sourcegraph_mcp.core" = "src/core"}
+include-package-data = true
+
+[tool.setuptools.package-data]
+sourcegraph_mcp = ["prompts/*.yaml"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py313"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W"]
